@@ -1,41 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
-    <!--Test-->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fruitiger</title>
+    <title>Frutiger Aero Blog</title>
     <link rel="stylesheet" href="frutiger-aero.css">
+    <style>
+        /* 局部样式：美化文章列表和内容 */
+        .blog-list-item {
+            background: rgba(255,255,255,0.4);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .blog-list-item:hover {
+            background: rgba(255,255,255,0.7);
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .blog-list-item h2 {
+            color: #005bb5;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .blog-list-item p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* 阅读文章界面的样式 */
+        #article-view {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .back-btn {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .article-content {
+            background: rgba(255,255,255,0.5);
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap; /* 保留 txt 里的换行 */
+            line-height: 1.8;
+            font-size: 16px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body class="bg-green bg-animate">
-    <div id="f-container">
-        <div id="f-navbar">
-            <a href="index.html" class="active">Home</a>
-            <a href="products.html">Products</a>
-            <a href="#">About</a>
+    
+    <div class="aero-window" id="main-window">
+        <div class="window-titlebar">
+            <span class="title-text">Frutiger Aero Blog</span>
         </div>
-        <div class="f-content">
-            <h1>Home</h1>
+
+        <div class="window-content">
+            <!-- 导航栏 -->
+            <div id="f-navbar">
+                <a href="javascript:void(0);" class="nav-link frutiger-aero-button medium active" data-target="home">文章</a>
+                <a href="javascript:void(0);" class="nav-link frutiger-aero-button medium" data-target="about">关于我</a>
+            </div>
             
-            <img src="example.jpg" class="f-img-small float-left" style="object-fit: cover; aspect-ratio: 4/3;">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolore, totam nihil similique odit harum sequi asperiores fuga deserunt aperiam id doloribus nostrum fugit atque labore provident, omnis repellendus sed autem?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus rerum cum commodi optio placeat veniam illo aut, dolor perspiciatis quo fugit hic ipsa repudiandae cumque ipsam quos excepturi ea quam?
-            </p>
+            <div class="f-content">
+                
+                <!-- 首页：文章列表 -->
+                <div id="page-home" class="page-section">
+                    <div id="list-view">
+                        <h1>最新文章</h1>
+                        <div id="article-list">
+                            <!-- JS 会在这里自动生成文章列表 -->
+                        </div>
+                    </div>
 
-            <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nihil, dignissimos quidem accusamus mollitia delectus earum optio nemo repellat et, facere porro, sit in similique expedita iusto assumenda? Eligendi, quam in?
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Non laudantium, ipsam recusandae at eius quae quia perspiciatis aliquid. Fugiat veritatis quod perferendis eaque. Illo maiores nisi fuga quibusdam ex repudiandae!
-            
-            </p>
+                    <!-- 阅读文章详情页 -->
+                    <div id="article-view">
+                        <a href="javascript:void(0);" class="frutiger-aero-button medium back-btn" id="back-btn">← 返回列表</a>
+                        <h1 id="article-title"></h1>
+                        <div id="article-content" class="article-content">
+                            <!-- txt 内容会加载到这里 -->
+                        </div>
+                    </div>
+                </div>
 
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam nobis perferendis eum quos inventore rerum quo quas est nostrum minus, nihil cupiditate at nesciunt similique cum et neque totam. Illum.
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cum laudantium voluptas sequi necessitatibus ipsam molestias perferendis dolor, molestiae sunt enim ratione suscipit aperiam assumenda fugit est quo, totam impedit praesentium!
-            </p>
+                <!-- 关于页 -->
+                <div id="page-about" class="page-section" style="display: none;">
+                    <h1>关于我</h1>
+                    <p>这里是关于页的内容。</p>
+                </div>
 
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolores expedita quidem nemo impedit, id dignissimos vero voluptates consequuntur recusandae saepe optio mollitia deserunt perspiciatis quo, autem voluptate ullam fuga qui.</p>
+            </div>
         </div>
     </div>
-    
+
     <script src="frutiger-aero.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ================= 1. 页面切换逻辑 =================
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.page-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    sections.forEach(section => section.style.display = 'none');
+                    document.getElementById('page-' + targetId).style.display = 'block';
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // ================= 2. 博客文章逻辑 =================
+            // 【核心】这里就是你的“目录”！你自己添加文章就改这里
+            const articleFiles = [
+                { title: '重返2007：设计的巅峰', file: 'Blog/article1.txt' },
+                { title: '如何用纯 CSS 还原 Vista 玻璃', file: 'Blog/article2.txt' }
+            ];
+
+            const articleListContainer = document.getElementById('article-list');
+            const listView = document.getElementById('list-view');
+            const articleView = document.getElementById('article-view');
+            const articleTitle = document.getElementById('article-title');
+            const articleContent = document.getElementById('article-content');
+            const backBtn = document.getElementById('back-btn');
+
+            // 动态生成列表
+            articleFiles.forEach(article => {
+                const item = document.createElement('div');
+                item.className = 'blog-list-item';
+                item.innerHTML = `<h2>${article.title}</h2><p>点击阅读全文...</p>`;
+                
+                // 点击列表项加载 txt
+                item.addEventListener('click', async () => {
+                    try {
+                        // 显示加载状态
+                        articleTitle.innerText = article.title;
+                        articleContent.innerText = "正在加载文章...";
+                        listView.style.display = 'none';
+                        articleView.style.display = 'block';
+
+                        // 用 fetch 读取 txt 文件
+                        const response = await fetch(article.file);
+                        if (!response.ok) throw new Error('文章找不到');
+                        const text = await response.text();
+                        
+                        // 渲染内容
+                        articleContent.innerText = text;
+                    } catch (error) {
+                        articleContent.innerText = "加载失败：" + error.message;
+                    }
+                });
+
+                articleListContainer.appendChild(item);
+            });
+
+            // 返回列表按钮
+            backBtn.addEventListener('click', () => {
+                articleView.style.display = 'none';
+                listView.style.display = 'block';
+            });
+        });
+    </script>
 </body>
 </html>

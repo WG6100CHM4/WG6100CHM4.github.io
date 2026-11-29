@@ -1,142 +1,243 @@
-html,body{
-    width: 100vw;
-    height: 100vh;
+/* ====================================================
+   Frutiger Aero 完整样式表（极简无边框版）
+   ==================================================== */
+
+/* ================= 1. 全局基础重置 ================= */
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-
 }
 
-
-body.bg-blue{
-    background: rgb(105,212,255);
-    background: linear-gradient(160deg, rgba(105,212,255,1) 0%, rgb(0, 82, 204) 100%);
-}
-body.bg-green{
-    background: rgb(105,212,255);
-    background: linear-gradient(160deg, rgba(105,212,255,1) 0%, rgb(5, 185, 14)100%);
-}
-
-@keyframes bg {
-    0%{
-        background-size: 100%;
-    }
-
-    100%{
-        background-size: 600%;
-
-    }
-}
-/*rgba(0,98,241,1)*/
-body.bg-animate{
-
-    animation: bg 15s infinite ease-in-out alternate;
-    transition: background-size 1s;
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1a2a3a;
+    min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
 }
 
-#f-navbar{
-    margin-top: 20px;
-    margin-bottom: 0px;
-    text-align: left;
-    padding: 0;
-    border: 1px solid rgb(5, 93, 255);
-    color: white;
-    border-radius: 10px 10px 0px 0px;
-
-    background: rgb(157,197,255);
-    background: linear-gradient(180deg, rgba(157,197,255,1) 0%, rgba(101,182,255,1) 24%, rgba(101,182,255,1) 45%, rgba(0,98,241,1) 76%);
+body.bg-green {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+body.bg-animate {
+    background-size: 200% 200%;
+    animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
-#f-navbar > a{
-    font-size: x-large;
-    text-decoration: none;
-    color: black;
-    padding: 20px 20px 20px 20px;
-    user-select: none;
-    -webkit-user-drag: none;
-    -webkit-user-select: none;
-    display: inline-block;
-    color: white;
-    border-radius: 10px 10px 0px 0px;
-    transition: background-color 0.5s;
-}
-
-#f-navbar > a:hover{
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-#f-navbar > a:active{
-    background: rgb(95,160,255);
-background: linear-gradient(180deg, rgba(95,160,255,1) 0%, rgba(53,159,255,1) 16%, rgba(28,147,255,1) 27%, rgba(0,80,198,1) 49%);
-}
-
-#f-navbar >a.active{
-    background: rgb(95,160,255);
-background: linear-gradient(180deg, rgba(95,160,255,1) 0%, rgba(53,159,255,1) 16%, rgba(28,147,255,1) 27%, rgba(0,80,198,1) 49%);
-}
-
-
-#f-container{
-    width: 920px;
-    margin: auto;
-    padding: 20px;
-}
-
-.f-content{
-    padding: 20px 10px 20px 10px;
-
-    font-size: larger;
-
-    background: rgb(206,235,255);
-    background: linear-gradient(180deg, rgba(199, 231, 252, 0.6) 3%, rgba(245, 251, 255, 0.7) 5%, rgba(188,227,255,0.6) 100%);
-
-    border-radius: 0 0 10px 10px;
-
-    box-shadow: inset 0px -10px 30px 15px rgba(255, 255, 255, 0.5);
-}
-
-h1,h2,h3,h4,h5,h6{
-    margin-top: 3px;
-    margin-bottom: 3px;
-    user-select: none;
-    -webkit-user-drag: none;
-    -webkit-user-select: none;
-}
-
-.f-img-small{
-    width: 40%;
-    height: auto;
-    margin: 10px 10px 10px 10px;
-    padding: 12px;
-    border-radius: 20px;
-    background: rgb(206,235,255);
-    background: linear-gradient(0deg, rgba(206,235,255,0.8) 3%, rgba(233,246,255,0.8) 5%, rgba(188,227,255,0.8) 100%);
-    box-shadow: 4px 4px 30px 0px white;
-    user-select: none;
-    -webkit-user-drag: none;
-    -webkit-user-select: none;
-}
-
-.float-left{
-    float: left;
-    margin-left: 0px;
-}
-
-.float-right{
-    float: right;
-    margin-right: 0px;
-}
-
-.bubble{
-    border-radius: 50%;
-    background: rgb(230,245,255);
-    background: radial-gradient(circle, rgba(230,245,255,0.4) 18%, rgba(197,229,252,0.3) 46%, rgba(197,229,252,0.3) 100%);
-    background-position: -10px -10px;
+/* ================= 2. 气泡特效基础样式 ================= */
+.bubble {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 90px;
-    height: 90px;
-    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none; 
+    z-index: -1; 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(180, 230, 255, 0.2) 80%, rgba(140, 210, 255, 0.4) 100%);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.6), inset -2px -2px 8px rgba(100, 180, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    opacity: 0;
+    will-change: width, height, top, left, opacity, filter;
+}
+
+/* ================= 3. Aero 玻璃窗口 ================= */
+body {
+    /* 新增：防止浏览器出现全局滚动条 */
+    overflow: hidden; 
+}
+
+.aero-window {
+    width: 90vw;
+    max-width: 1200px;
+    
+    /* 【核心修改】高度改为自适应，设置一个最大高度即可 */
+    height: auto;
+    max-height: 85vh; 
+    
+    /* 上下外边距减小一点，防止撑爆屏幕 */
+    margin: 5vh auto; 
+    
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255,255,255,0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+/* 窗口标题栏 */
+.window-titlebar {
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(200,230,255,0.6));
+    border-bottom: 1px solid rgba(150, 200, 255, 0.8);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,1);
+    border-radius: 8px 8px 0 0; /* 顶部圆角 */
+}
+
+.title-text {
+    font-weight: bold;
+    color: #1a3a5a;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    font-size: 14px;
+}
+
+/* ================= 4. 内容区 ================= */
+.window-content {
+    background: rgba(255, 255, 255, 0.5);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    border-radius: 0 0 8px 8px;
+    
+    /* 新增：让内容区最少有 400px 高，显得更大气 */
+    min-height: 400px; 
+}
+
+.window-content::-webkit-scrollbar { width: 8px; }
+.window-content::-webkit-scrollbar-thumb { background: rgba(150, 200, 255, 0.8); border-radius: 4px; }
+.window-content::-webkit-scrollbar-track { background: rgba(255,255,255,0.2); }
+
+/* ================= 5. 导航栏布局 ================= */
+#f-navbar {
+    display: flex;
+    gap: 15px;
+    padding: 12px 20px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, rgba(0,0,0,0.05) 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+/* ================= 6. 通用 Frutiger Aero 万能按钮 ================= */
+.frutiger-aero-button {
+  --hue: 140;
+  --sat: 0.2;
+  --glow-intensity: 0.7;
+
+  --fg: oklch(15% calc(var(--sat) * 0.5) var(--hue));
+  --bg: oklch(75% var(--sat) var(--hue) / 0.8);
+  --bg-dark: oklch(45% var(--sat) var(--hue) / 0.75);
+  --bottom-glow: radial-gradient(
+    farthest-corner at bottom center,
+    rgba(255, 255, 255, var(--glow-intensity)),
+    transparent
+  );
+
+  background-color: var(--bg);
+  background: var(--bottom-glow), linear-gradient(to bottom, var(--bg-dark), var(--bg));
+  border: 1px solid var(--bg);
+  border-radius: 9999px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);
+
+  color: var(--fg);
+  font-family: "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  text-shadow: 0 2px 0.5em rgba(0, 0, 0, 0.2);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6em 2em;
+  font-size: 1rem;
+  text-decoration: none; 
+  line-height: 1.2;
+  cursor: pointer;
+  position: relative;
+  transition: all 300ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 对角玻璃扫光 */
+.frutiger-aero-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0.05) 55%, transparent 70%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* 顶部高光 */
+.frutiger-aero-button::after {
+  content: "";
+  position: absolute;
+  top: 4%;
+  left: 0.75em;
+  width: calc(100% - 1.5em);
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+  border-radius: inherit;
+  transition: background 400ms ease;
+  pointer-events: none;
+}
+
+.frutiger-aero-button:hover,
+.frutiger-aero-button:focus {
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.frutiger-aero-button:active {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(1px);
+}
+
+/* 尺寸变体 */
+.frutiger-aero-button.small { padding: 0.4em 1.2em; font-size: 0.875rem; }
+.frutiger-aero-button.medium { padding: 0.6em 1.5em; font-size: 0.95rem; }
+.frutiger-aero-button.large { padding: 0.8em 2.5em; font-size: 1.125rem; }
+
+/* 导航栏专属状态（白字+发光） */
+#f-navbar .frutiger-aero-button {
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+#f-navbar a.active.frutiger-aero-button {
+    box-shadow: 0 0 15px rgba(100, 255, 200, 0.8), 0 4px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= 7. 正文排版 ================= */
+/* 1. 给内容区加上充足的左右边距，不要让文字贴边 */
+.f-content {
+    padding: 30px 50px; /* 上下30px，左右50px，留出空白 */
+    color: #222;
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 100%;
+}
+
+/* 2. 限制阅读区的最大宽度，但不要动它的左对齐 */
+#article-view {
+    display: none;
+    animation: fadeIn 0.5s ease;
+    max-width: 850px; /* 控制文章不要太长，方便阅读 */
+}
+
+/* 3. 拉开返回按钮和标题的距离 */
+.back-btn {
+    margin-bottom: 30px !important; /* 按钮下方留出 30px 的空白 */
+    display: inline-flex !important;
+}
+
+/* 4. 标题去掉多余的顶部边距 */
+#article-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.4;
 }

@@ -152,10 +152,12 @@
                         // 用 fetch 读取 txt 文件
                         const response = await fetch(article.file);
                         if (!response.ok) throw new Error('文章找不到');
-                        const text = await response.text();
-                        
-                        // 渲染内容
-                        articleContent.innerText = text;
+const text = await response.text();
+// 把 Markdown 的 ![图片名](图片路径) 替换成真正的 <img> 标签
+const htmlText = text.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin: 15px 0;">');
+
+// 注意这里改成了 innerHTML
+articleContent.innerHTML = htmlText;
                     } catch (error) {
                         articleContent.innerText = "加载失败：" + error.message;
                     }

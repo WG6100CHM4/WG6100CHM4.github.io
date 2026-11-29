@@ -1,1 +1,66 @@
-test
+今天我们来聊聊初中数学里最基础、但也极其重要的一个知识点：一元一次方程。
+
+<hr style="border: 0; height: 1px; background: rgba(255,255,255,0.6); margin: 25px 0;">
+
+<h3 style="color: #005bb5;">一、 什么是“一元一次方程”？</h3>
+顾名思义，它包含三个核心要素：
+<ul>
+    <li><b>一元</b>：方程里只有<b>一个</b>未知数（通常用 x、y 或 z 表示）。</li>
+    <li><b>一次</b>：未知数的最高次数必须是 <b>1</b>（不能有 x² 或 x³）。</li>
+    <li><b>方程</b>：它必须是一个含有<b>等号（=）</b>的等式。</li>
+</ul>
+
+<div style="background: rgba(255, 240, 240, 0.6); border-left: 5px solid #e74c3c; padding: 15px; margin: 20px 0; border-radius: 4px;">
+    <strong style="color: #c0392b;">⚠️ 注意区分：</strong><br>
+    像 <code>2x + 3</code> 这种没有等号的，只是<b>代数式</b>，不是方程！<br>
+    像 <code>x² - 4 = 0</code> 这种有平方的，是<b>一元二次方程</b>。
+</div>
+
+<h3 style="color: #005bb5;">二、 解方程的“天平原理”</h3>
+解方程的核心思想只有一句话：<b>等式两边同时进行相同的运算，等式依然成立。</b>
+
+你可以把等号想象成一个完美的<b>天平</b>：
+左边放了多少东西，右边就必须放多少东西。如果你在左边拿掉一个苹果，为了保持平衡，右边也必须拿掉一个苹果。
+
+<img src="/images/equation-balance.jpg" style="width: 100%; max-width: 500px; display: block; margin: 20px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+<p style="text-align: center; font-size: 13px; color: #666; margin-top: -10px;">（天平平衡示意图）</p>
+
+<h3 style="color: #005bb5;">三、 实战演练：五步解题法</h3>
+我们来解一个方程：<b style="color: #d35400; font-size: 18px;">3x - 5 = 16</b>
+
+<div style="background: rgba(255,255,255,0.5); padding: 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.8); margin-top: 15px;">
+
+    <b>第一步：移项（把常数项挪到右边）</b><br>
+    目标是让左边只剩下 x，所以我们要把 -5 消掉。<br>
+    天平两边同时 <b>+5</b>。<br>
+    代码演示：<code>3x - 5 + 5 = 16 + 5</code><br>
+    化简得：<code style="color: #27ae60; font-weight: bold;">3x = 21</code>
+    <br><br>
+
+    <b>第二步：合并同类项</b><br>
+    左边 -5 和 +5 抵消，右边 16 + 5 变成 21。这一步已经在上一步完成了。
+    <br><br>
+
+    <b>第三步：系数化为 1（把 x 前面的数字消掉）</b><br>
+    现在 x 前面乘着 3。为了抵消它，天平两边同时 <b>÷3</b>。<br>
+    代码演示：<code>3x ÷ 3 = 21 ÷ 3</code>
+    <br><br>
+
+    <b>第四步：得出结果</b><br>
+    左边 3 和 3 抵消，右边 21 ÷ 3 = 7。<br>
+    最终结果：<code style="color: #27ae60; font-weight: bold; font-size: 18px;">x = 7</code>
+    <br><br>
+
+    <b>第五步：检验（极其重要！）</b><br>
+    把 x = 7 代回原方程看看：<br>
+    左边 = 3 × 7 - 5 = 21 - 5 = 16<br>
+    右边 = 16<br>
+    左边 = 右边，说明我们算对了！🎉
+</div>
+
+<br>
+<h3 style="color: #005bb5;">四、 总结</h3>
+记住这个口诀：<b>移项要变号，乘除两边同，最后必检验。</b>
+熟练之后，像 <code>3x - 5 = 16</code> 这样的方程，你只需要在脑子里花 3 秒钟，就能直接写出 <code>x = 7</code> 啦！
+
+如果你需要配图，记得在 images 文件夹里放一张叫 `equation-balance.jpg` 的图片哦。
